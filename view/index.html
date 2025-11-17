@@ -1,0 +1,102 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8"/>
+  <title>Tasks - Task Manager</title>
+
+  <!-- ✅ TailwindCSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Your custom CSS (optional) -->
+  <link rel="stylesheet" href="/styles.css">
+</head>
+
+<body class="bg-gray-100">
+
+  <!-- HEADER -->
+  <header class="bg-white shadow p-4 flex justify-between items-center">
+    <h1 class="text-2xl font-bold">Task Manager</h1>
+    <div class="flex items-center gap-4">
+      <span id="userName" class="font-medium text-gray-600"></span>
+      <button id="logoutBtn" class="px-4 py-2 bg-red-500 text-white rounded">Logout</button>
+    </div>
+  </header>
+
+  <!-- MAIN -->
+  <main class="max-w-4xl mx-auto p-6">
+
+    <!-- ADD TASK FORM -->
+    <section class="bg-white p-6 rounded shadow">
+      <h2 class="text-lg font-semibold mb-4">Add New Task</h2>
+
+      <form id="taskForm" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <input required id="title" placeholder="Task title"
+               class="border p-2 rounded"/>
+
+        <input id="description" placeholder="Description"
+               class="border p-2 rounded"/>
+
+        <input type="date" id="due_date" class="border p-2 rounded"/>
+
+        <select id="priority" class="border p-2 rounded">
+          <option value="High">High</option>
+          <option value="Medium" selected>Medium</option>
+          <option value="Low">Low</option>
+        </select>
+
+        <input id="category" placeholder="Category (Work/Personal/Study)"
+               class="border p-2 rounded col-span-1 md:col-span-2"/>
+
+        <button class="bg-blue-600 text-white px-4 py-2 rounded col-span-1 md:col-span-2">
+          Add Task
+        </button>
+      </form>
+    </section>
+
+    <!-- FILTERS -->
+    <section class="mt-6 bg-white p-6 rounded shadow">
+      <h2 class="text-lg font-semibold mb-4">Filters</h2>
+
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+
+        <select id="filterCategory" class="border p-2 rounded">
+          <option value="">All categories</option>
+        </select>
+
+        <select id="filterPriority" class="border p-2 rounded">
+          <option value="">All priorities</option>
+          <option value="High">High</option>
+          <option value="Medium">Medium</option>
+          <option value="Low">Low</option>
+        </select>
+
+        <select id="filterStatus" class="border p-2 rounded">
+          <option value="">All</option>
+          <option value="pending">Pending</option>
+          <option value="done">Completed</option>
+        </select>
+
+        <select id="sortBy" class="border p-2 rounded">
+          <option value="">Sort: newest</option>
+          <option value="due_asc">Due date ↑</option>
+          <option value="due_desc">Due date ↓</option>
+          <option value="priority">Priority</option>
+        </select>
+
+        <button id="applyFilters" 
+                class="bg-green-600 text-white px-4 py-2 rounded col-span-2 md:col-span-4">
+          Apply
+        </button>
+      </div>
+    </section>
+
+    <!-- TASK LIST -->
+    <section class="mt-6">
+      <ul id="taskList" class="space-y-4"></ul>
+    </section>
+
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>
